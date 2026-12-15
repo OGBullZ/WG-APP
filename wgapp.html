@@ -689,6 +689,34 @@ button.cell { color:var(--label); }
 [data-theme="light"] .hero-tag[data-zeit="tag"]    { --zeit-ton:rgba(15,118,110,.15); }
 [data-theme="light"] .hero-tag[data-zeit="abend"]  { --zeit-ton:rgba(67,56,202,.15); }
 
+/* ── Kurzansicht /kurz (wg-v138): 2×2 große Kacheln ──
+   Kachelhöhe füllt den Bildschirm (dvh), geteilt durch --zoom: bei „Groß/Sehr groß" skaliert html{zoom} dvh mit, sonst läge die zweite Reihe unterm Rand.
+   Schrift groß (Wert 38 px, Zeile 16 px), Tap-Fläche = ganze Kachel. Farben nur über Variablen → Hell/Dunkel ohne Sonderfall. */
+.kurz { max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:12px; outline:none;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) 14px calc(env(safe-area-inset-bottom,0px) + 18px); }
+.kurz-kopf { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 4px; }
+.kurz-hallo { font-size:20px; font-weight:800; color:var(--label); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.kurz-alles { font-family:inherit; font-size:16px; font-weight:700; color:var(--label2); background:none; border:none; cursor:pointer; min-height:44px; padding:0 4px; flex-shrink:0; }
+.kurz-aus { font-size:14px; font-weight:600; color:var(--amber); padding:0 4px; }
+.kurz-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.kurz-tile { font-family:inherit; color:var(--label); text-align:left; cursor:pointer; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; gap:6px; padding:16px; border-radius:24px; border:1px solid var(--border);
+  background:var(--card); box-shadow:var(--shadow), var(--kante);
+  min-height:clamp(150px, calc((100dvh - 230px) / 2 / var(--zoom,1)), 340px); }
+.kurz-tile:active { transform:scale(.98); }
+.kurz-lbl { font-size:14px; font-weight:700; color:var(--label2); line-height:1.25; }
+.kurz-big { font-size:clamp(30px, 11vw, 46px); font-weight:800; line-height:1.05; margin-top:auto; overflow-wrap:anywhere; }
+.kurz-big.klein { font-size:clamp(22px, 7.4vw, 32px); line-height:1.15; }
+/* Geldbeträge brechen nie mitten in der Zahl um: ab 5 Zeichen eine Stufe kleiner (mono-Schrift ist breit), ab 8 noch eine */
+.kurz-big.mittel { font-size:clamp(24px, 7.4vw, 30px); white-space:nowrap; overflow-wrap:normal; }
+.kurz-big.mini { font-size:clamp(19px, 5.8vw, 24px); white-space:nowrap; overflow-wrap:normal; }
+.kurz-sub { font-size:16px; font-weight:600; color:var(--label2); line-height:1.3; overflow-wrap:anywhere;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.kurz-muell { font-family:inherit; font-size:16px; font-weight:700; color:var(--label); text-align:center; cursor:pointer; min-height:48px;
+  padding:10px 14px; border-radius:16px; border:1px solid var(--border); background:var(--card); }
+.kurz-zurueck { position:fixed; z-index:60; left:12px; bottom:calc(env(safe-area-inset-bottom,0px) + 78px); font-family:inherit; font-size:14px; font-weight:700;
+  min-height:44px; padding:0 14px; border-radius:22px; border:1px solid var(--border); background:var(--bg2,#0f1713); color:var(--label); cursor:pointer; box-shadow:var(--shadow); }
+
 /* ── Hero card ── */
 .hero {
   position:relative; border-radius:24px; padding:20px; overflow:hidden;
@@ -1912,6 +1940,7 @@ window.__WG_EN = {
 "{0} Sachen von der Liste":"{0} things from the list",
 "{0} schlägt vor – einverstanden?":"{0} suggests this – do you agree?",
 "{0} schuldet {1} €{2}":"{0} owes {1} €{2}",
+"{0} schuldet dir":"{0} owes you",
 "{0} schuldet dir €{1}":"{0} owes you €{1}",
 "{0} Stand {1} gespeichert":"{0} reading {1} saved",
 "{0} Std":"{0} h",
@@ -1941,6 +1970,7 @@ window.__WG_EN = {
 "↩️ {0} zurück":"↩️ {0} back",
 "↺ Wie zuletzt: €":"↺ Same as last time: €",
 "+ {0} weitere":"+ {0} more",
+"+ {0} weitere fällig":"+ {0} more due",
 "+ 3 Wochen":"+ 3 weeks",
 "+ Ablesen":"+ Reading",
 "+ Abo hinzufügen":"+ Add subscription",
@@ -1987,6 +2017,7 @@ window.__WG_EN = {
 "⚠️ Steht unverschlüsselt in eurer WG-Datenbank — wer den WG-Code hat, liest mit. Echte Zugangsdaten gehören unter „Logins teilen“.":"⚠️ Stored unencrypted in your flat's database — anyone with the flat code can read it. Real credentials belong under \"Share logins\".",
 "⚡ „12,50 Pizza“":"⚡ \"12.50 pizza\"",
 "⚡ Änderung speichern":"⚡ Save changes",
+"⚡ Kurzansicht":"⚡ Quick view",
 "⚡ Sofort speichern · ich fange an":"⚡ Save now · I'll start",
 "⚡ Sofort speichern · ich zahle, 50/50":"⚡ Save instantly · I pay, 50/50",
 "⚡ Strom":"⚡ Electricity",
@@ -2132,6 +2163,7 @@ window.__WG_EN = {
 "🔔 Lokale Erinnerungen":"🔔 Local reminders",
 "🔔 Per Benachrichtigung an {0}":"🔔 Via notification to {0}",
 "🔔 Senden":"🔔 Send",
+"🔗 Link teilen":"🔗 Share link",
 "🔗 WG-Code & Verbindung":"🔗 Flat code & connection",
 "🔥 Heizung":"🔥 Heating",
 "🔥 zählt Aufgaben, die du nicht überfällig werden lässt":"🔥 counts tasks you don't let become overdue",
@@ -2370,7 +2402,7 @@ window.__WG_EN = {
 "Backup-Warnung":"Backup warning",
 "Backups gerade nicht erreichbar ({0}).":"Backups can't be reached right now ({0}).",
 "Bad":"Bathroom",
-"bad küche reservieren ruhe party besuch blocken":"bathroom kitchen book reserve quiet party slot",
+"bad küche reservieren ruhe blocken":"bathroom kitchen book reserve quiet slot",
 "Bad putzen":"Clean the bathroom",
 "bald weg":"running out",
 "Bankdaten":"Bank details",
@@ -2498,6 +2530,7 @@ window.__WG_EN = {
 "Die Info selbst":"The note itself",
 "Die Meldung „fertig\" kommt, sobald eines eurer Handys die App offen hat oder sie wieder öffnet.":"The \"finished\" message arrives as soon as one of your phones has the app open or opens it again.",
 "Die WG bekommt einen neuen Code. Wer den alten Code kennt (z. B. ein Ex-Mitbewohner oder ein altes Handy), kommt danach nicht mehr an eure Daten. Dein Mitbewohner muss den neuen Code einmal eingeben. Vorher wird automatisch gesichert.":"The flat gets a new code. Anyone who knows the old one (an ex-flatmate, an old phone) can no longer reach your data. Your flatmate has to enter the new code once. A backup is made first.",
+"Die WG in vier Kacheln:":"The flat in four tiles:",
 "Dienst":"Service",
 "Dienst — Netflix, Apple TV …":"Service — Netflix, Apple TV …",
 "Diese Freigabe gibt es nicht mehr.":"This share no longer exists.",
@@ -2519,6 +2552,7 @@ window.__WG_EN = {
 "Drucken / PDF":"Print / PDF",
 "du":"you",
 "Du":"You",
+"Du bekommst noch Geld":"You are still owed money",
 "du bist":"you are",
 "Du bist":"You are",
 "Du bist dran: Müll am Vorabend, Aufgabe abgegeben":"Your turn: bins the evening before, handed-over tasks",
@@ -2526,7 +2560,9 @@ window.__WG_EN = {
 "Du hast bereits Daten auf diesem Gerät. Wie sollen sie mit der WG zusammenkommen?":"You already have data on this device. How should it be combined with the flat?",
 "Du kochst":"You're cooking",
 "Du schuldest":"You owe",
+"Du schuldest {0}":"You owe {0}",
 "Du schuldest {0} €{1}":"You owe {0} €{1}",
+"Du schuldest noch etwas":"You still owe something",
 "Du verwaltest das Geld: Einzahlungen gehen an dich, beim Kauf zahlst du.":"You look after the money: payments come to you, and you pay when it's bought.",
 "Du: {0}":"You: {0}",
 "Dünger":"Fertiliser",
@@ -2747,6 +2783,7 @@ window.__WG_EN = {
 "Heute (Startseite)":"Today (home screen)",
 "heute 🎉":"today 🎉",
 "heute Abend rausstellen":"put out this evening",
+"heute dran":"due today",
 "Heute dran":"Due today",
 "heute fällig":"due today",
 "Heute gießen":"Water today",
@@ -2786,6 +2823,7 @@ window.__WG_EN = {
 "Internet, Putzkraft, Spotify-Family …":"Internet, cleaner, Spotify family …",
 "Inventar":"Inventory",
 "iPhone (Kurzbefehle-App):":"iPhone (Shortcuts app):",
+"iPhone: Link in Safari öffnen → Teilen-Symbol → „Zum Home-Bildschirm“.":"iPhone: open the link in Safari → Share icon → “Add to Home Screen”.",
 "ist fertig":"has finished",
 "JÄHR":"YEARLY",
 "Jahr der Nebenkostenabrechnung":"Year of the utility bill statement",
@@ -2879,6 +2917,7 @@ window.__WG_EN = {
 "Kurz Bescheid":"Quick note",
 "Kurz Bescheid (Nachrichten an dich)":"Quick notes (messages to you)",
 "kurz erklären …":"explain briefly …",
+"Kurzansicht":"Quick view",
 "Kurzbefehle":"Shortcuts",
 "Lade …":"Loading …",
 "LADEN":"SHOP",
@@ -2899,6 +2938,7 @@ window.__WG_EN = {
 "Link kopiert ✓ – in Google Kalender unter „Per URL hinzufügen\" einfügen.":"Link copied ✓ – paste it into Google Calendar under \"From URL\".",
 "Link teilen / kopieren":"Share / copy link",
 "Liste":"List",
+"Liste ist leer":"List is empty",
 "Liste ist leer — was fehlt?":"The list is empty — what's missing?",
 "Live aktualisiert — neuer Eintrag vom anderen Gerät":"Updated live — new entry from the other device",
 "Live synchronisiert ✓":"Live sync ✓",
@@ -2919,6 +2959,8 @@ window.__WG_EN = {
 "Mehr → Personen":"More → People",
 "Mehr als der Gesamtbetrag":"More than the total",
 "Mein Profil einrichten":"Set up my profile",
+"Mein Putzdienst":"My chore",
+"Mein Saldo":"My balance",
 "Mein Status":"My status",
 "meist ~":"usually ~",
 "Mi":"Wed",
@@ -2965,6 +3007,7 @@ window.__WG_EN = {
 "morgen früh":"tomorrow morning",
 "Morgens eine Benachrichtigung mit allem für heute":"One notification in the morning with everything for today",
 "MTL":"MTH",
+"Müll":"Waste",
 "Müll rausbringen":"Take out the bins",
 "Müll rausbringen, Bad putzen …":"Take out the bins, clean the bathroom …",
 "müll tonne abholung gelber sack biotonne papier restmüll":"bin bins rubbish trash garbage waste collection recycling",
@@ -3014,6 +3057,7 @@ window.__WG_EN = {
 "Nicht gespeichert":"Not saved",
 "Nicht mehr oben":"Unpin from top",
 "Nichts eingetragen.":"Nothing entered.",
+"Nichts fällig":"Nothing due",
 "Nichts gefunden":"Nothing found",
 "Nichts mehr verpassen":"Never miss a thing",
 "Nichts zu archivieren":"Nothing to archive",
@@ -3061,11 +3105,14 @@ window.__WG_EN = {
 "Offen sind €{0} (eure Grenze: €{1}).":"€{0} is open (your limit: €{1}).",
 "Offen sind inzwischen €":"Open by now: €",
 "Offen: {0}":"Still open: {0}",
+"Offene Aufgaben":"Open tasks",
 "Offene Ausgaben":"Open expenses",
 "Offene Beträge":"Open amounts",
 "Offene Mängel (":"Open defects (",
 "Offene Posten (Saldo ausgeglichen) – erst im Haushalt „Alles abrechnen\"":"Open items (balance is even) – settle everything under Household first",
+"Offline – letzter Stand":"Offline – last known state",
 "Offline (lokal speichern, sync wenn online)":"Offline (saved locally, syncs when back online)",
+"Öffnen":"Open",
 "Ohne Betrag öffnet sich das ganze Formular (Datum, Aufteilung)":"Without an amount the full form opens (date, split)",
 "Ohne Kategorie":"No category",
 "Ohne Namen anzeigen":"Show without names",
@@ -3076,7 +3123,6 @@ window.__WG_EN = {
 "Optional – steht dann oben auf „Heute“.":"Optional – it then appears at the top of \"Today\".",
 "P.":"pts",
 "Papier":"Paper",
-"Party/Besuch":"Party/visitors",
 "Passwort":"Password",
 "Passwort kopieren":"Copy password",
 "Passwort verbergen":"Hide password",
@@ -3301,6 +3347,7 @@ window.__WG_EN = {
 "verschwindet von selbst":"disappears on its own",
 "Versicherung":"Insurance",
 "Verteilen":"Split",
+"Vier große Kacheln: dein Saldo, dein Putzdienst, die Einkaufsliste und offene Aufgaben. Ideal als eigenes Symbol auf dem Home-Bildschirm.":"Four big tiles: your balance, your chore, the shopping list and open tasks. Ideal as its own icon on your home screen.",
 "Vier Ziffern schützen deinen privaten Bereich. Die Daten liegen nur auf diesem Gerät und werden nicht mit der WG geteilt.":"Four digits protect your private area. The data stays on this device and is never shared with the flat.",
 "von":"by",
 "Von":"From",
@@ -3507,6 +3554,8 @@ window.__WG_EN = {
 "Zyklus beendet":"Cycle finished"
 };
 </script>
+
+
 
 
 
@@ -5846,7 +5895,7 @@ const ORTE = () => [
   ['pickup-card', 'putz', '', TT("Müllabfuhr"), TT("müll tonne abholung gelber sack biotonne papier restmüll")],
   ['wash-card', 'heute', '', TT("Waschmaschine"), TT("wäsche waschen trockner timer fertig")],
   ['board-card', 'heute', '', TT("Ankündigung"), TT("besuch wecker bescheid sagen info an alle")],
-  ['book-card', 'heute', '', TT("Belegung"), TT("bad küche reservieren ruhe party besuch blocken")],
+  ['book-card', 'heute', '', TT("Belegung"), TT("bad küche reservieren ruhe blocken")],
   ['repair-card', 'heute', '', TT("Kaputt & Vermieter"), TT("reparatur defekt kaputt mangel melden handwerker")],
   ['fridge-card', 'heute', '', TT("Kühlschrank"), TT("lebensmittel abgelaufen haltbar mhd verderben")],
   ['meal-card', 'heute', '', TT("Essensplan"), TT("kochen essen wer kocht menü woche")],
@@ -6741,9 +6790,9 @@ function ChoreHandover({ compact }) {
   );
 }
 
-/* ── Belegung & Ruhezeiten (Key `bk`): Bad, Waschmaschine, Küche als Zeitfenster; Ruhe und Party als Ansage.
+/* ── Belegung & Ruhezeiten (Key `bk`): Bad, Waschmaschine, Küche als Zeitfenster; Ruhe als Ansage. (wg-v138: „Party/Besuch" entfernt, torbe 27.11.; alte Einträge dieser Art werden nicht mehr gezeigt)
    Überschneidungen beim selben Bereich werden vor dem Speichern gemeldet. ── */
-const BK_KINDS = [['bad','🚿',TT("Bad")],['wash','🧺',TT("Waschmaschine")],['kueche','🍳',TT("Küche")],['ruhe','🤫',TT("Ruhe bitte")],['party','🎉',TT("Party/Besuch")]];
+const BK_KINDS = [['bad','🚿',TT("Bad")],['wash','🧺',TT("Waschmaschine")],['kueche','🍳',TT("Küche")],['ruhe','🤫',TT("Ruhe bitte")]];
 const bkOverlap = (list, it) => list.some(x=>x && x.id!==it.id && x.kind===it.kind && x.date===it.date && x.from < it.to && it.from < x.to);
 function BookCard({ oeffnen } = {}) {
   const oeffnenKnopf = useOeffnen(oeffnen);   // Kachel „Hinzufügen" öffnet das Blatt direkt (wg-v105)
@@ -6752,7 +6801,7 @@ function BookCard({ oeffnen } = {}) {
   const [f,setF] = useState(null);
   const [msg,setMsg] = useState('');
   const today = todayISO(), end = shiftISO(today, 2);
-  const list = (D.bk||[]).filter(b=>b && b.date>=today && b.date<=end).sort((a,b)=>(a.date+a.from).localeCompare(b.date+b.from));
+  const list = (D.bk||[]).filter(b=>b && b.kind!=='party' && b.date>=today && b.date<=end).sort((a,b)=>(a.date+a.from).localeCompare(b.date+b.from));
   const save = () => {
     const it = { id:uid(), kind:f.kind, date:f.date, from:f.from, to:f.to, by:me||null, note:f.note.trim().slice(0,60) };
     if (it.from >= it.to) { setMsg(TT("Ende muss nach dem Start liegen.")); return; }
@@ -8387,7 +8436,7 @@ const termineZwischen = (D, von, bis) => {
 
   (D.bo || []).filter(x => x && x.date).forEach(b => { const m = BOARD_KINDS[b.kind] || {}; rein(b.date, m.emoji || '📌', b.text || m.label || ''); });
   (D.ep || []).filter(x => x && x.date).forEach(e => rein(e.date, '🍝', e.dish || ''));
-  (D.bk || []).filter(x => x && x.date).forEach(b => { const k = BK_KINDS.find(k2 => k2[0] === b.kind) || []; rein(b.date, k[1] || '🛁', `${k[2] || ''} ${b.from || ''}`.trim()); });
+  (D.bk || []).filter(x => x && x.date && x.kind !== 'party').forEach(b => { const k = BK_KINDS.find(k2 => k2[0] === b.kind) || []; rein(b.date, k[1] || '🛁', `${k[2] || ''} ${b.from || ''}`.trim()); });
   (D.lh || []).filter(x => x && x.due).forEach(l => rein(l.due, '↩️', l.what || ''));
 
   // Nächster Termin über choreDueIn — dieselbe Regel wie der Putzplan. Bis wg-v88 rechnete der Kalender selbst
@@ -9494,6 +9543,32 @@ function sysThemeWatch() {
 }
 engPruefen(); window.addEventListener('resize', engPruefen);   /* wg-v120 (A11Y-4): beim Start und bei Drehen/Fenstergröße neu bewerten (einmalig, lebt so lange wie die Seite) */
 sysThemeWatch();   /* wg-v120 (PWA-6): beim App-Start anmelden, wenn „Wie System" schon gewählt ist (das Früh-Skript im <head> setzt nur den Anfangswert) */
+/* Kurzansicht einrichten (Mehr): Öffnen + Einladungslink zur Kurzansicht kopieren/teilen + die Schritte fürs Home-Bildschirm-Symbol.
+   Link = <Adresse>/kurz?join=<WG-Code>: wer die App noch nie geöffnet hat, tritt der WG bei und landet danach in der Kurzansicht. */
+function KurzKarte() {
+  const { wgCode } = useD();
+  const [kopiert, setKopiert] = useState(false);
+  const basis = location.origin + location.pathname.replace(/\/(wgapp\.html)?$/, '');
+  const link = `${basis}/kurz${wgCode ? '?join=' + encodeURIComponent(wgCode) : ''}`;
+  const teilen = async () => {
+    try { if (navigator.share) { await navigator.share({ text: TT("Die WG in vier Kacheln:") + ' ' + link }); return; } } catch { return; }   // Abbruch im Teilen-Blatt ist kein Fehler
+    if (await copyTxt(link)) { setKopiert(true); setTimeout(() => setKopiert(false), 2000); }
+  };
+  return (
+    <div className="rise" data-testid="kurz-karte" style={{animationDelay:'132ms'}}>
+      <div className="section-hdr" role="heading" aria-level="2"><Kopf>{TT("⚡ Kurzansicht")}</Kopf></div>
+      <div className="group" style={{padding:'12px 14px',display:'flex',flexDirection:'column',gap:10}}>
+        <span style={{fontSize:13,color:'var(--label2)',lineHeight:1.5}}>{TT("Vier große Kacheln: dein Saldo, dein Putzdienst, die Einkaufsliste und offene Aufgaben. Ideal als eigenes Symbol auf dem Home-Bildschirm.")}</span>
+        <div style={{display:'flex',gap:6}}>
+          <button type="button" className="btn btn-sec btn-klein" data-testid="kurz-oeffnen" style={{flex:1}} onClick={()=>{ location.href = '?kurz=1'; }}>{TT("Öffnen")}</button>
+          <button type="button" className="btn btn-sec btn-klein" data-testid="kurz-teilen" style={{flex:1}} onClick={teilen}>{kopiert ? TT("✓ Kopiert") : TT("🔗 Link teilen")}</button>
+        </div>
+        <span style={{fontSize:11.5,color:'var(--label2)',lineHeight:1.5}}>{TT("iPhone: Link in Safari öffnen → Teilen-Symbol → „Zum Home-Bildschirm“.")}</span>
+      </div>
+    </div>
+  );
+}
+
 function LookCard() {
   const [theme,setTheme] = useState(()=>ls('wg_theme','dark'));
   const [zoom,setZoom] = useState(()=>ls('wg_zoom','n'));
@@ -13268,6 +13343,7 @@ function Einstellungen() {
           <div className="section-ftr">{TT("Gilt nur für dieses Gerät. Punkte und Fairness zählen immer, du blendest nur die Serie aus.")}</div>
         </div>
         <LookCard/>
+        <KurzKarte/>
         <CalendarCard/>
         <VoiceCard/>
 
@@ -14188,8 +14264,103 @@ const GESEHEN = new Set();
    der Startzustand ausgewertet ist. React setzt das Attribut nicht neu (gleicher Wert → kein DOM-Schreiben). Stabile Funktion: Aufruf nur beim Ein-/Aushängen */
 const frischWeg = el => { if (el && el.hasAttribute('data-frisch')) requestAnimationFrame(() => requestAnimationFrame(() => el.removeAttribute('data-frisch'))); };
 
+/* ── Kurzansicht (wg-v138, /kurz): vier große Kacheln statt der ganzen App — für Mitbewohner, denen schon das Öffnen zu viel ist ──
+   Aufruf: Pfad /kurz (Hosting-Rewrite) oder ?kurz (lokaler Server ohne Rewrite). Die Adresse bleibt stehen (kein replaceState darauf),
+   weil iOS beim „Zum Home-Bildschirm" die aktuelle Adresse speichert. Ohne Gerät-Einrichtung (kein WG-Code / kein „Wer bist du")
+   fällt die Ansicht auf die normale App zurück — die führt durch Beitritt und Namenswahl; ?join=… läuft auch unter /kurz.
+   Nur Anzeige: liest D wie Heute (gleiche Rechenwege: myBalance, choreMine/choreDueIn, pickupNext), schreibt nichts.
+   Offline: D kommt aus dem lokalen Speicher, die Kacheln zeigen den letzten Stand + Hinweiszeile. */
+const KURZ = (() => { try { return /\/kurz\/?$/.test(location.pathname) || new URLSearchParams(location.search).has('kurz'); } catch { return false; } })();
+// Eigenes Manifest + Name, damit das Symbol auf dem Home-Bildschirm „WG Kurz" heißt und nach /kurz startet (iOS liest das beim Hinzufügen)
+if (KURZ) { try {
+  const m = document.querySelector('link[rel="manifest"]'); if (m) m.setAttribute('href', 'manifest-kurz.json');
+  const a = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (a) a.setAttribute('content', 'WG Kurz');
+  const t = document.querySelector('link[rel="apple-touch-icon"]'); if (t) t.setAttribute('href', 'apple-touch-icon-kurz.png');
+  document.title = 'WG Kurz';
+} catch {} }
+
+function Kurz({ goTab, alles }) {
+  const { D, me, status } = useD();
+  const [online, setOnline] = useState(() => navigator.onLine !== false);
+  // Netz-Zustand für die Hinweiszeile „Offline – letzter Stand"
+  useEffect(() => {
+    const an = () => setOnline(true), aus = () => setOnline(false);
+    window.addEventListener('online', an); window.addEventListener('offline', aus);
+    return () => { window.removeEventListener('online', an); window.removeEventListener('offline', aus); };
+  }, []);
+  const users = D.users || [], today = todayISO(), tomorrow = shiftISO(today, 1);
+  const nameVon = id => (users.find(u => u.id === id) || {}).name || '';
+  const meName = nameVon(me);
+  const h = new Date().getHours();
+  const hello = h < 11 ? TT("Guten Morgen") : h < 18 ? TT("Hallo") : TT("Guten Abend");
+  const eur = n => (n < 0 ? '−€' + fmt(-n) : '€' + fmt(n));
+  // 1) Saldo: dieselbe Quelle wie Heute/Haushalt (myBalance: Haushalt + Growbox, cent-gerundet)
+  const bal = myBalance(D, me, {}), other = bal.other;
+  const saldo = bal.total < 0
+    ? { big: eur(bal.total), sub: other ? TT("Du schuldest {0}", other.name) : TT("Du schuldest noch etwas"), farbe: 'var(--red)' }
+    : bal.total > 0
+      ? { big: eur(bal.total), sub: other ? TT("{0} schuldet dir", other.name) : TT("Du bekommst noch Geld"), farbe: 'var(--mint)' }
+      : { big: '✓', sub: TT("Alles ausgeglichen"), farbe: 'var(--mint)' };
+  // 2) Mein Putzdienst: fällige eigene Aufgaben (choreMine), sonst die nächste eigene
+  const tage = d => d <= 0 ? TT("heute dran") : d === 1 ? TT("morgen") : TT("in {0} Tagen", d);
+  const mine = choreMine(D.pt, me);
+  const spaeter = (D.pt || []).filter(t => t && t.assignee === me && choreDueIn(t) > 0).sort((a, b) => choreDueIn(a) - choreDueIn(b));
+  const putz = mine.length
+    ? { big: mine[0].name, sub: mine.length > 1 ? TT("+ {0} weitere fällig", mine.length - 1) : (choreDueIn(mine[0]) < 0 ? TT("überfällig") : TT("heute dran")), farbe: 'var(--amber)', klein: true }
+    : spaeter.length
+      ? { big: spaeter[0].name, sub: tage(choreDueIn(spaeter[0])), farbe: 'var(--label)', klein: true }
+      : { big: '✓', sub: TT("Nichts fällig"), farbe: 'var(--mint)' };
+  // 3) Einkaufsliste: offene Einträge (nicht „im Wagen")
+  const offen = (D.sl || []).filter(i => i && !i.done);
+  const liste = offen.length
+    ? { big: String(offen.length), sub: offen.slice(0, 3).map(i => i.name).join(', ') + (offen.length > 3 ? ' …' : ''), farbe: 'var(--label)' }
+    : { big: '✓', sub: TT("Liste ist leer"), farbe: 'var(--mint)' };
+  // 4) Offene Aufgaben der ganzen WG (alle Eingeteilten), die schon fällig sind
+  const alle = (D.pt || []).filter(t => t && choreDueIn(t) <= 0).sort((a, b) => choreDueIn(a) - choreDueIn(b));
+  const aufg = alle.length
+    ? { big: String(alle.length), sub: alle.slice(0, 2).map(t => t.name + (nameVon(t.assignee) ? ' · ' + nameVon(t.assignee) : '')).join(', ') + (alle.length > 2 ? ' …' : ''), farbe: 'var(--amber)' }
+    : { big: '✓', sub: TT("Alles erledigt"), farbe: 'var(--mint)' };
+  // Müll: nächste Abholung in den nächsten 7 Tagen als dünne Zeile unter den Kacheln
+  const muell = (D.mk || []).filter(Boolean).map(p => ({ p, d: pickupNext(p, today) })).filter(x => x.d && x.d <= shiftISO(today, 7)).sort((a, b) => a.d < b.d ? -1 : 1)[0];
+  const muellText = muell && (() => {
+    const k = PICK_KINDS[muell.p.kind] || ['♻️', TT("Müll")];
+    const wann = muell.d === today ? TT("heute") : muell.d === tomorrow ? TT("morgen") : fmtDM(muell.d);
+    return `${k[0]} ${wann}: ${k[1]}`;
+  })();
+  const nachOben = (tab, kurzbefehl) => { if (kurzbefehl) SHORTCUT = kurzbefehl; goTab(tab); };
+  const kacheln = [
+    { id: 'saldo', em: '💶', lbl: TT("Mein Saldo"),      w: saldo, auf: () => nachOben('haus') },
+    { id: 'putz',  em: '🧹', lbl: TT("Mein Putzdienst"), w: putz,  auf: () => nachOben('putz') },
+    { id: 'liste', em: '🛒', lbl: TT("Einkaufsliste"),   w: liste, auf: () => nachOben('haus', 'liste') },
+    { id: 'aufg',  em: '✅', lbl: TT("Offene Aufgaben"), w: aufg,  auf: () => nachOben('putz') },
+  ];
+  const aus = !online || status === 'error';
+  return (
+    <main className="kurz" tabIndex={-1} data-testid="kurz">
+      <h1 className="sr-only">{TT("Kurzansicht")}</h1>
+      <div className="kurz-kopf">
+        <span className="kurz-hallo">{hello}{meName ? ', ' + meName : ''}</span>
+        <button type="button" className="kurz-alles" data-testid="kurz-alles" onClick={alles}>{TT("Alles")} ›</button>
+      </div>
+      {aus && <div className="kurz-aus" role="status" data-testid="kurz-offline">{TT("Offline – letzter Stand")}</div>}
+      <div className="kurz-grid">
+        {kacheln.map(k => (
+          <button key={k.id} type="button" className="kurz-tile" data-testid={`kurz-${k.id}`} onClick={k.auf} aria-label={`${k.lbl}: ${k.w.big} ${k.w.sub}`}>
+            <span className="kurz-lbl"><span aria-hidden="true">{k.em}</span> {k.lbl}</span>
+            <span className={`kurz-big num${k.w.klein ? ' klein' : k.id === 'saldo' && k.w.big.length > 4 ? (k.w.big.length > 7 ? ' mini' : ' mittel') : ''}`} style={{color:k.w.farbe}}>{k.w.big}</span>
+            <span className="kurz-sub">{k.w.sub}</span>
+          </button>
+        ))}
+      </div>
+      {muellText && <button type="button" className="kurz-muell" data-testid="kurz-muell" onClick={() => nachOben('putz')}>{muellText}</button>}
+    </main>
+  );
+}
+
 function AppInner() {
   const { mods, remotePulse, D, me, pushSave, status, wgCode, setFn, fbCfg } = useD();
+  // Kurzansicht aktiv, solange nicht eine Kachel (oder „Alles") die ganze App geöffnet hat
+  const [kurzAn, setKurzAn] = useState(KURZ);
   // App-Kürzel (?a=…) einmal lesen und aus der Adresse entfernen — sonst liefe es bei jedem Neuladen erneut
   useState(() => { try { const q = new URLSearchParams(location.search), jn = q.get('join'); if (jn) { JOIN_CODE = jn.trim().toUpperCase().slice(0,60); history.replaceState(null, '', location.pathname); } } catch {}
   try { const q = new URLSearchParams(location.search), a = q.get('a'); if (a) { SHORTCUT = a; const t = q.get('t'); if (t && a==='ausgabe') SHORTCUT_TEXT = t.slice(0,80); history.replaceState(null, '', location.pathname); } } catch {}
@@ -14408,8 +14579,30 @@ function AppInner() {
     const t = setTimeout(()=>setToast(false), 2800);
     return () => clearTimeout(t);
   }, [remotePulse]);
+  /* Kurzansicht statt Tabs: nur mit eingerichtetem Gerät (WG-Code + „Wer bist du") und ohne laufende Einrichtung/Code-Wechsel —
+     sonst bleibt die normale App, die genau dafür da ist. Bleibt der Zustand aus, sieht man die ganze App wie immer. */
+  if (KURZ && kurzAn && me && wgCode && !onb && status !== 'moved') {
+    return (
+      <>
+        <Kurz goTab={t => { setKurzAn(false); setTab(t); }} alles={() => { setKurzAn(false); setTab(visibleTabs.some(t => t.id==='heute') ? 'heute' : 'haus'); }}/>
+        {updReady && (
+          <div className="moved-banner upd-banner" role="status">
+            <span>{TT("✨ Eine neue Version der App ist da.")}</span>
+            <button onClick={()=>location.reload()}>{TT("Jetzt neu laden")}</button>
+          </div>
+        )}
+        <GlobalUI/>
+        <AppBadge/>
+        {/* Start-Hinweise (Push / PayPal / Schulden) laufen auch hier — sonst wäre die Wochen-Sperre verbraucht, ohne dass sie je erschienen */}
+        {startStep==='push' && <PushPrompt onClose={()=>setStartStep(startNeedsPP ? 'pp' : (debtInfo ? 'debt' : null))}/>}
+        {startStep==='pp' && <PayPalSetup onClose={()=>setStartStep(debtInfo ? 'debt' : null)}/>}
+        {startStep==='debt' && debtInfo && <DebtAlert info={debtInfo} onClose={()=>setStartStep(null)}/>}
+      </>
+    );
+  }
   return (
     <>
+      {KURZ && !kurzAn && me && <button type="button" className="kurz-zurueck" data-testid="kurz-zurueck" onClick={()=>setKurzAn(true)}>‹ {TT("Kurzansicht")}</button>}
       <main key={tabShown} tabIndex={-1} ref={frischWeg} data-frisch="" /* wg-v121 (FILM-7 A): frisch eingehängter Tab → keine Zeile fährt ein, s. frischWeg */ className={`tab-view ${dirShown>=0?'tab-in-r':'tab-in-l'}${tabSchon?' schon':''}`}>
         {/* Seitenüberschrift: das Dokument hatte bisher gar keine Überschrift —
             Screenreader konnten nicht sagen, welcher Bereich offen ist. */}

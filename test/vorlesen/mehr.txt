@@ -47,6 +47,11 @@
 - button "🇩🇪 Deutsch" [pressed]
 - button "🇬🇧 English"
 - text: Gilt nur für dieses Gerät.
+- heading "Kurzansicht" [level=2]
+- text: "Vier große Kacheln: dein Saldo, dein Putzdienst, die Einkaufsliste und offene Aufgaben. Ideal als eigenes Symbol auf dem Home-Bildschirm."
+- button "Öffnen"
+- button "🔗 Link teilen"
+- text: "iPhone: Link in Safari öffnen → Teilen-Symbol → „Zum Home-Bildschirm“."
 - heading "Kalender-Abo" [level=2]
 - text: Müllabfuhr (mit Erinnerung am Vorabend), Abwesenheiten, Ankündigungen und die nächsten Putz-Aufgaben im Handy-Kalender – klappt auch, wenn die App zu ist.
 - button "Kalender-Link erzeugen"

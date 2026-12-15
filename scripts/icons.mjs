@@ -10,7 +10,13 @@ const round = readFileSync('icon.svg', 'utf8');
 const square = round.replace(' rx="44"', '');           // gleiche Grafik, ohne Eckenradius
 if (square === round) { console.error('✗ rx="44" nicht im SVG gefunden — Vorlage geändert?'); process.exit(1); }
 
+// Kurzansicht (wg-v138): eigenes Symbol, damit es auf dem Home-Bildschirm neben dem App-Symbol unterscheidbar ist
+const kurzRound = readFileSync('icon-kurz.svg', 'utf8');
+const kurzSquare = kurzRound.replace(' rx="44"', '');
 const JOBS = [
+  ['icon-kurz-192.png', kurzRound, 192, true],
+  ['icon-kurz-512.png', kurzRound, 512, true],
+  ['apple-touch-icon-kurz.png', kurzSquare, 180, false],
   ['icon-192.png', round, 192, true],
   ['icon-512.png', round, 512, true],
   ['apple-touch-icon.png', square, 180, false],

@@ -15,7 +15,10 @@ export const VERGL = path.join(hier, '..', 'test', 'vorlesen');
 const url = process.env.WG_URL || (process.env.WG_BASIS || 'http://127.0.0.1:8099') + '/wgapp.html';
 const z = n => String(n).padStart(2, '0');
 const iso = d => `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
-const vor = n => iso(new Date(Date.now() - n * 864e5));
+/* wg-v138: feste Uhr (15. Juni, 10:00 des laufenden Jahres) — sonst klappt der Jahresrückblick im Dezember/Januar von selbst auf
+   und das Protokoll weicht je nach Kalendermonat ab (Gate war am 15.12. rot, ohne dass sich etwas geändert hatte) */
+export const JETZT = (() => { const d = new Date(); d.setMonth(5, 15); d.setHours(10, 0, 0, 0); return d.getTime(); })();
+const vor = n => iso(new Date(JETZT - n * 864e5));
 const T = vor(0);
 const map = arr => Object.fromEntries(arr.map((x, i) => [x.id, { seq: 100 - i, ...x }]));
 const U = [{ id: 'u1', name: 'Torben', color: '#38bdf8' }, { id: 'u2', name: 'Tom', color: '#fbbf24' }];
@@ -51,6 +54,7 @@ export async function protokoll() {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, serviceWorkers: 'block', isMobile: true, hasTouch: true });
     await ctx.routeWebSocket(/./, () => {});
     const page = await ctx.newPage();
+    await page.clock.setFixedTime(JETZT);   // gleiche Uhr wie die Daten oben; Timer laufen normal weiter
     await page.route('**/*', r => /firebasedatabase|firebaseio|vercel|googleapis/.test(r.request().url()) ? r.abort() : r.continue());
     await page.route(/firebase-(app|database)-compat[-\d.]*\.js/, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: /firebase-app-compat/.test(r.request().url()) ? STUB : '' }));
     await page.addInitScript(([s, d]) => {

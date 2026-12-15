@@ -81,7 +81,7 @@ for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const copy = p => cpSync(join(repo, p), join(out, p), { recursive: true });
-['manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'robots.txt', '404.html', 'fonts'].forEach(p => {
+['manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'manifest-kurz.json', 'icon-kurz-192.png', 'icon-kurz-512.png', 'apple-touch-icon-kurz.png', 'robots.txt', '404.html', 'fonts'].forEach(p => {
   if (!existsSync(join(repo, p))) fail('fehlt: ' + p);
   copy(p);
 });

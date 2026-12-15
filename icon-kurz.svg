@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="44" fill="#060a08"/>
+  <!-- 2x2 Kacheln = die Kurzansicht -->
+  <rect x="34" y="34" width="56" height="56" rx="14" fill="#a3e635"/>
+  <rect x="102" y="34" width="56" height="56" rx="14" fill="#5eead4"/>
+  <rect x="34" y="102" width="56" height="56" rx="14" fill="#5eead4"/>
+  <rect x="102" y="102" width="56" height="56" rx="14" fill="#fbbf24"/>
+</svg>

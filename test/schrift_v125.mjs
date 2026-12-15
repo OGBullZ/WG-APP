@@ -11,7 +11,10 @@ import { STUB } from './_fbstub.mjs';
 const url = process.env.WG_URL || (process.env.WG_BASIS || 'http://127.0.0.1:8099') + '/wgapp.html';
 const z = n => String(n).padStart(2, '0');
 const iso = d => `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
-const vor = n => iso(new Date(Date.now() - n * 864e5));
+/* wg-v138: feste Uhr (15. Juni, 10:00) — im Dezember/Januar klappt der Jahresrückblick von selbst auf, dann fehlt die
+   eingeklappte .jahr-zeile und Prüfung 2 wurde rot, ohne dass sich etwas geändert hatte (Gate 15.12.) */
+const JETZT = (() => { const d = new Date(); d.setMonth(5, 15); d.setHours(10, 0, 0, 0); return d.getTime(); })();
+const vor = n => iso(new Date(JETZT - n * 864e5));
 const T = vor(0);
 const pass = [], fail = [];
 const check = (n, c, extra = '') => (c ? pass : fail).push(n + (extra !== '' ? ` — ${extra}` : ''));
@@ -34,6 +37,7 @@ async function seite(w, tab, zoom = 'n') {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' });
   await ctx.routeWebSocket(/./, () => {});
   const page = await ctx.newPage();
+  await page.clock.setFixedTime(JETZT);   // gleiche Uhr wie die Daten; Timer laufen normal weiter
   const errs = [];
   page.on('pageerror', e => errs.push(e.message));
   await page.route('**/*', r => {
